@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - KIET</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KIET</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="ivy-hero contact-ivy">
+    <div class="ivy-overlay">
+        <h1>Contact KIET</h1>
+        <div class="gold-line"></div>
+        <p>We welcome your inquiries and engagement.</p>
+    </div>
+</section>
+
+<section class="contact-wrapper">
+
+    <div class="contact-left">
+        <h2>Office of Admissions</h2>
+        <p>Email: info@kiet.edu</p>
+        <p>Phone: +91-8445557599</p>
+        <p>NH-58, Muradnagar, Ghaziabad</p>
+    </div>
+
+    <div class="contact-form-box">
+        <form>
+            <div class="form-row">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+            </div>
+
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+
+            <button type="submit">Submit Inquiry</button>
+        </form>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 KIET Group of Institutions</p>
+</footer>
+<script>
+const counters = document.querySelectorAll('.counter');
+
+const speed = 200;
+
+const animateCounters = () => {
+    counters.forEach(counter => {
+        const update = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+
+            const increment = target / speed;
+
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(update, 15);
+            } else {
+                counter.innerText = target;
+            }
+        };
+
+        update();
+    });
+};
+
+let started = false;
+
+window.addEventListener('scroll', () => {
+    const statsSection = document.querySelector('.stats');
+    const sectionTop = statsSection.getBoundingClientRect().top;
+
+    if (sectionTop < window.innerHeight && !started) {
+        animateCounters();
+        started = true;
+    }
+});
+</script>
+<script>
+  const micBtn = document.getElementById("micBtn");
+
+  // Disable mic initially
+  if (micBtn) micBtn.disabled = true;
+
+  window.watsonAssistantChatOptions = {
+    integrationID: "45190390-b9e6-4925-a8e6-272e8fd0afb2",
+    region: "au-syd",
+    serviceInstanceID: "a8d42b26-1a8b-490a-88a9-2f0d787817e1",
+
+    onLoad: async (instance) => {
+      window.chatInstance = instance;
+      await instance.render();
+
+      // Enable mic after chat loads
+      if (micBtn) micBtn.disabled = false;
+    }
+  };
+
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/"
+          + (window.watsonAssistantChatOptions.clientVersion || 'latest')
+          + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+<button id="micBtn" style="
+    position: fixed;
+    bottom: 30px;     /* distance from bottom */
+    left: 25px;       /* move to left side */
+    background: #0B1F3A;
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+">
+🎤
+</button>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const micBtn = document.getElementById("micBtn");
+
+  if (micBtn) micBtn.disabled = true;
+
+  window.watsonAssistantChatOptions = {
+    integrationID: "45190390-b9e6-4925-a8e6-272e8fd0afb2",
+    region: "au-syd",
+    serviceInstanceID: "a8d42b26-1a8b-490a-88a9-2f0d787817e1",
+
+    onLoad: async (instance) => {
+      window.chatInstance = instance;
+      await instance.render();
+
+      if (micBtn) micBtn.disabled = false;
+    }
+  };
+
+  setTimeout(function(){
+    const t = document.createElement('script');
+    t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/"
+      + (window.watsonAssistantChatOptions.clientVersion || 'latest')
+      + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+
+  if (micBtn) {
+    micBtn.addEventListener("click", () => {
+
+      if (!window.chatInstance) {
+        alert("Chat is still loading...");
+        return;
+      }
+
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-US";
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+
+        window.chatInstance.send({
+          input: { text: transcript }
+        });
+      };
+    });
+  }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: #0B1F3A;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    margin-left: 25px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #C6A75E;
+}
+
+main {
+    margin-top: 70px;
+}
+
+/* HERO */
+/* ===== HERO SECTION FIXED ===== */
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(11,31,58,0.7), rgba(11,31,58,0.7)),
+                url('images/hero.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 40px;   /* 👈 THIS FIXES THE OVERLAP */
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #C6A75E;
+    color: #0B1F3A;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #d8bb72;
+}
+
+/* Responsive Fix */
+@media (max-width: 900px) {
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #C6A75E;
+    color: #0B1F3A;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 100px 20px;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+.stat-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #0B1F3A;
+}
+
+/* IVY HERO */
+.ivy-hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.about-ivy {
+    background: linear-gradient(rgba(11,31,58,0.75), rgba(11,31,58,0.75)),
+                url('images/about-ivy.jpg') center/cover no-repeat;
+}
+
+.contact-ivy {
+    background: linear-gradient(rgba(11,31,58,0.75), rgba(11,31,58,0.75)),
+                url('images/contact-ivy.jpg') center/cover no-repeat;
+}
+
+.ivy-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.gold-line {
+    width: 80px;
+    height: 3px;
+    background: #C6A75E;
+    margin: 20px auto;
+}
+
+/* CONTENT */
+.ivy-content {
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.ivy-text {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.ivy-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #0B1F3A;
+}
+
+.ivy-divider {
+    width: 60px;
+    height: 2px;
+    background: #C6A75E;
+    margin: 60px auto;
+}
+
+/* CONTACT */
+.contact-section {
+    padding: 120px 80px;
+    display: flex;
+    gap: 80px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+.contact-form button {
+    padding: 12px;
+    background: #0B1F3A;
+    color: white;
+    border: none;
+}
+
+/* FOOTER */
+footer {
+    background: #0B1F3A;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .stats,
+    .contact-section {
+        flex-direction: column;
+        gap: 40px;
+        padding: 60px 20px;
+    }
+}
+/* ===== SUBTLE IVY BACKGROUND SECTIONS ===== */
+
+.section-light {
+    background: #f8f6f2;   /* soft ivory */
+}
+
+.section-cream {
+    background: #f1ede6;   /* very light warm beige */
+}
+
+.ivy-content {
+    padding: 140px 20px;
+    text-align: center;
+}
+
+.ivy-text {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.ivy-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #0B1F3A;
+    margin-bottom: 25px;
+}
+
+.ivy-text p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #444;
+}
+/* ===== PREMIUM CONTACT SECTION ===== */
+
+.contact-wrapper {
+    display: flex;
+    gap: 80px;
+    padding: 140px 80px;
+    background: linear-gradient(to right, #f8f6f2 50%, #f1ede6 50%);
+}
+
+.contact-left {
+    flex: 1;
+}
+
+.contact-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #0B1F3A;
+    margin-bottom: 25px;
+}
+
+.contact-left p {
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: #444;
+}
+
+.contact-form-box {
+    flex: 1;
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row input {
+    flex: 1;
+}
+
+.contact-form-box input,
+.contact-form-box textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fafafa;
+}
+
+.contact-form-box textarea {
+    margin-bottom: 25px;
+}
+
+.contact-form-box button {
+    width: 100%;
+    padding: 14px;
+    background: #0B1F3A;
+    color: white;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.contact-form-box button:hover {
+    background: #C6A75E;
+    color: #0B1F3A;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        flex-direction: column;
+        padding: 80px 20px;
+        background: #f8f6f2;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+}
+#micBtn:hover {
+    background: #C6A75E;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
